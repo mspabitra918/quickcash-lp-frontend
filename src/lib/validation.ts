@@ -69,9 +69,11 @@ export const leadSchema = z.object({
     );
   }, "Enter a valid 10-digit US phone number."),
   zip: z.string().regex(/^\d{5}$/, "Enter a 5-digit ZIP code."),
-  terms_consent: z.literal(true, {
-    error: "You must agree to the Terms of Use and Privacy Policy to submit.",
-  }),
+  terms_consent: z.boolean().pipe(
+    z.literal(true, {
+      error: "You must agree to the Terms of Use and Privacy Policy to submit.",
+    }),
+  ),
   calls_texts_consent: z.boolean(),
   website: z.string().max(0, "Invalid submission."),
 });

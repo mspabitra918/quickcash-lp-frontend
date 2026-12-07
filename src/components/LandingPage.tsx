@@ -4,9 +4,12 @@ import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { isValidPhoneNumber, parsePhoneNumber } from "libphonenumber-js";
+import type { z } from "zod";
 import { leadSchema } from "@/lib/validation";
 import { getTrackingData, trackEvent } from "@/lib/tracking";
-import type { LeadFormValues } from "@/lib/types";
+
+type LeadFormInput = z.input<typeof leadSchema>;
+type LeadFormOutput = z.output<typeof leadSchema>;
 
 const purposes = [
   { value: "rent_utilities", label: "Rent or utilities", icon: "⌂" },
@@ -17,7 +20,7 @@ const purposes = [
   { value: "other", label: "Other", icon: "•••" },
 ] as const;
 
-const defaultValues: LeadFormValues = {
+const defaultValues: LeadFormInput = {
   loan_purpose: "",
   housing_status: "",
   employment_type: "",
@@ -45,7 +48,7 @@ export default function LandingPage() {
     watch,
     trigger,
     formState: { errors },
-  } = useForm<LeadFormValues>({
+  } = useForm<LeadFormInput, unknown, LeadFormOutput>({
     resolver: zodResolver(leadSchema),
     defaultValues,
     mode: "onTouched",
@@ -65,7 +68,7 @@ export default function LandingPage() {
   }, [setValue]);
 
   const next = async () => {
-    const fields: (keyof LeadFormValues)[] =
+    const fields: (keyof LeadFormInput)[] =
       step === 1
         ? ["loan_purpose"]
         : ["housing_status", "employment_type", "monthly_income", "dob"];
@@ -77,7 +80,7 @@ export default function LandingPage() {
     }
   };
 
-  const submit = async (values: LeadFormValues) => {
+  const submit = async (values: LeadFormOutput) => {
     setSubmitting(true);
     setSubmitError("");
     try {
@@ -163,7 +166,7 @@ export default function LandingPage() {
     }
   };
 
-  const fieldError = (name: keyof LeadFormValues) =>
+  const fieldError = (name: keyof LeadFormInput) =>
     errors[name]?.message as string | undefined;
 
   // Helper to format digits into (XXX) XXX-XXXX

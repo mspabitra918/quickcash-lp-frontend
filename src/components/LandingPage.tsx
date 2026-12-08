@@ -7,6 +7,7 @@ import { isValidPhoneNumber, parsePhoneNumber } from "libphonenumber-js";
 import type { z } from "zod";
 import { leadSchema } from "@/lib/validation";
 import { getTrackingData, trackEvent } from "@/lib/tracking";
+import Link from "next/link";
 
 type LeadFormInput = z.input<typeof leadSchema>;
 type LeadFormOutput = z.output<typeof leadSchema>;
@@ -93,9 +94,11 @@ export default function LandingPage() {
       // IMPORTANT: Replace these placeholders with the exact
       // legally approved text before production.
       const CONSENT_TEXT = {
-        terms_privacy: "LEGAL_APPROVAL_REQUIRED",
-        email: "LEGAL_APPROVAL_REQUIRED",
-        tcpa: "LEGAL_APPROVAL_REQUIRED",
+        terms_privacy:
+          "By continuing, I agree to QuickCash's Terms of Service and Privacy Policy, and consent to receive electronic disclosures and communications.",
+        email:
+          "I agree to receive promotional emails, product updates, and special offers from QuickCash. I can unsubscribe at any time.",
+        tcpa: "By providing my phone number and clicking submit, I consent to receive automated calls and text messages (SMS/MMS) from or on behalf of QuickCash at the number provided, including via an automatic telephone dialing system or prerecorded voice, for account updates and marketing purposes. Consent is not a condition of purchase or loan approval. Message and data rates may apply. Reply STOP to opt out or HELP for help.",
       };
 
       const payload = {
@@ -517,9 +520,15 @@ export default function LandingPage() {
                           <span>
                             <strong>Required agreement</strong>
                             <br />I agree to the{" "}
-                            <a href="#terms">Terms of Use</a> and{" "}
-                            <a href="#privacy">Privacy Policy</a>, and authorize
-                            the use of my information and contact by email.{" "}
+                            <Link target="_blank" href="/terms-of-use">
+                              Terms of Use
+                            </Link>{" "}
+                            and{" "}
+                            <Link target="_blank" href="/privacy-policy">
+                              Privacy Policy
+                            </Link>
+                            , and authorize the use of my information and
+                            contact by email.{" "}
                             <em>
                               LEGAL REVIEW REQUIRED: replace this placeholder
                               with the exact approved consent text and ensure
@@ -699,7 +708,7 @@ export default function LandingPage() {
             compensation disclosures must be approved before publication.
           </p>
         </div>
-        <div className="footer-links">
+        {/* <div className="footer-links">
           <a id="privacy" href="#privacy">
             Privacy Policy
           </a>
@@ -712,6 +721,16 @@ export default function LandingPage() {
           <a href="#unsubscribe">Unsubscribe</a>
           <a href="#do-not-sell">Do Not Sell or Share</a>
           <a href="#contact">Contact &amp; Complaints</a>
+        </div> */}
+        <div className="footer-links">
+          <Link href="/privacy-policy">Privacy Policy</Link>
+          <Link href="/terms-of-use">Terms of Use</Link>
+          <Link href="/email-policy">Email Policy</Link>
+          <Link href="/calling-text-policy">Calling &amp; Text Policy</Link>
+          <Link href="/advertiser-disclosure">Advertiser Disclosure</Link>
+          <Link href="/unsubscribe">Unsubscribe</Link>
+          <Link href="/do-not-sell-or-share">Do Not Sell or Share</Link>
+          <Link href="/contact-complaints">Contact &amp; Complaints</Link>
         </div>
         <div className="copyright">
           © {new Date().getFullYear()} QuickCash. All rights reserved.{" "}

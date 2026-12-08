@@ -818,3 +818,369 @@ h1 em {
     transition: none !important;
   }
 }
+
+/* QuickCash legal and policy pages */
+.legal-page {
+  min-height: 100vh;
+  background: var(--paper);
+}
+.legal-header {
+  padding-left: max(5.5vw, 24px);
+  padding-right: max(5.5vw, 24px);
+}
+.legal-home-link {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green);
+  text-decoration: none;
+}
+.legal-shell {
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 36px 28px 72px;
+}
+.legal-breadcrumb {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: #98a39b;
+  font-size: 11px;
+  margin-bottom: 34px;
+}
+.legal-breadcrumb a {
+  color: var(--green);
+  text-decoration: none;
+}
+.legal-heading {
+  padding: 0 0 25px;
+  border-bottom: 1px solid var(--line);
+}
+.legal-heading h1 {
+  font-size: clamp(34px, 5vw, 48px);
+  letter-spacing: -2px;
+  margin: 12px 0 8px;
+  max-width: 100%;
+}
+.legal-updated {
+  font-size: 12px;
+  color: #849087;
+  margin: 0;
+}
+.legal-document {
+  background: #fff;
+  border: 1px solid #e6ebe6;
+  border-radius: 16px;
+  padding: clamp(24px, 5vw, 48px);
+  margin-top: 25px;
+  box-shadow: 0 12px 38px rgba(31, 57, 42, 0.045);
+}
+.legal-intro {
+  font-size: 15px;
+  line-height: 1.85;
+  color: #405248;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #edf1ed;
+  margin-bottom: 27px;
+}
+.legal-section {
+  margin: 0 0 26px;
+}
+.legal-section h2 {
+  font-size: 17px;
+  letter-spacing: -0.35px;
+  margin: 0 0 10px;
+  color: #1d3026;
+}
+.legal-section p,
+.legal-section li {
+  font-size: 13px;
+  line-height: 1.85;
+  color: #647168;
+}
+.legal-section p {
+  margin: 0 0 10px;
+  white-space: pre-line;
+}
+.legal-section ul {
+  padding-left: 21px;
+  margin: 8px 0;
+}
+.legal-section li {
+  padding-left: 4px;
+  margin: 5px 0;
+}
+.legal-review-note {
+  margin-top: 34px;
+  padding: 17px 19px;
+  border: 1px solid #f0dfc9;
+  background: #fffaf3;
+  border-radius: 10px;
+}
+.legal-review-note strong {
+  font-size: 12px;
+  color: #8a5729;
+}
+.legal-review-note p {
+  font-size: 11px;
+  line-height: 1.7;
+  color: #786b5d;
+  margin: 5px 0 0;
+}
+.legal-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  padding: 24px 2px;
+  color: #89958c;
+  font-size: 11px;
+}
+.legal-bottom a {
+  color: var(--green);
+  font-weight: 700;
+  text-decoration: none;
+}
+.legal-footer {
+  background: #17251f;
+  color: #aab8ae;
+  padding: 23px max(6vw, 24px);
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+  font-size: 10px;
+}
+.legal-footer nav {
+  display: flex;
+  gap: 18px;
+}
+.legal-footer a {
+  color: #e2eae3;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .legal-header {
+    height: 64px;
+  }
+  .legal-home-link {
+    font-size: 10px;
+  }
+  .legal-shell {
+    padding: 25px 15px 48px;
+  }
+  .legal-breadcrumb {
+    margin-bottom: 25px;
+  }
+  .legal-heading h1 {
+    font-size: 34px;
+    letter-spacing: -1.5px;
+  }
+  .legal-document {
+    padding: 23px 19px;
+    margin-top: 18px;
+    border-radius: 12px;
+  }
+  .legal-intro {
+    font-size: 13px;
+  }
+  .legal-section h2 {
+    font-size: 15px;
+  }
+  .legal-section p,
+  .legal-section li {
+    font-size: 12px;
+  }
+  .legal-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .legal-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+/* QuickCash legal and policy pages */
+.legal-page {
+  min-height: 100vh;
+  background: var(--paper);
+}
+.legal-header {
+  padding-left: max(5.5vw, 24px);
+  padding-right: max(5.5vw, 24px);
+}
+.legal-home-link {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green);
+  text-decoration: none;
+}
+.legal-shell {
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 36px 28px 72px;
+}
+.legal-breadcrumb {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: #98a39b;
+  font-size: 11px;
+  margin-bottom: 34px;
+}
+.legal-breadcrumb a {
+  color: var(--green);
+  text-decoration: none;
+}
+.legal-heading {
+  padding: 0 0 25px;
+  border-bottom: 1px solid var(--line);
+}
+.legal-heading h1 {
+  font-size: clamp(34px, 5vw, 48px);
+  letter-spacing: -2px;
+  margin: 12px 0 8px;
+  max-width: 100%;
+}
+.legal-updated {
+  font-size: 12px;
+  color: #849087;
+  margin: 0;
+}
+.legal-document {
+  background: #fff;
+  border: 1px solid #e6ebe6;
+  border-radius: 16px;
+  padding: clamp(24px, 5vw, 48px);
+  margin-top: 25px;
+  box-shadow: 0 12px 38px rgba(31, 57, 42, 0.045);
+}
+.legal-intro {
+  font-size: 15px;
+  line-height: 1.85;
+  color: #405248;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #edf1ed;
+  margin-bottom: 27px;
+}
+.legal-section {
+  margin: 0 0 26px;
+}
+.legal-section h2 {
+  font-size: 17px;
+  letter-spacing: -0.35px;
+  margin: 0 0 10px;
+  color: #1d3026;
+}
+.legal-section p,
+.legal-section li {
+  font-size: 13px;
+  line-height: 1.85;
+  color: #647168;
+}
+.legal-section p {
+  margin: 0 0 10px;
+  white-space: pre-line;
+}
+.legal-section ul {
+  padding-left: 21px;
+  margin: 8px 0;
+}
+.legal-section li {
+  padding-left: 4px;
+  margin: 5px 0;
+}
+.legal-review-note {
+  margin-top: 34px;
+  padding: 17px 19px;
+  border: 1px solid #f0dfc9;
+  background: #fffaf3;
+  border-radius: 10px;
+}
+.legal-review-note strong {
+  font-size: 12px;
+  color: #8a5729;
+}
+.legal-review-note p {
+  font-size: 11px;
+  line-height: 1.7;
+  color: #786b5d;
+  margin: 5px 0 0;
+}
+.legal-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  padding: 24px 2px;
+  color: #89958c;
+  font-size: 11px;
+}
+.legal-bottom a {
+  color: var(--green);
+  font-weight: 700;
+  text-decoration: none;
+}
+.legal-footer {
+  background: #17251f;
+  color: #aab8ae;
+  padding: 23px max(6vw, 24px);
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+  font-size: 10px;
+}
+.legal-footer nav {
+  display: flex;
+  gap: 18px;
+}
+.legal-footer a {
+  color: #e2eae3;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .legal-header {
+    height: 64px;
+  }
+  .legal-home-link {
+    font-size: 10px;
+  }
+  .legal-shell {
+    padding: 25px 15px 48px;
+  }
+  .legal-breadcrumb {
+    margin-bottom: 25px;
+  }
+  .legal-heading h1 {
+    font-size: 34px;
+    letter-spacing: -1.5px;
+  }
+  .legal-document {
+    padding: 23px 19px;
+    margin-top: 18px;
+    border-radius: 12px;
+  }
+  .legal-intro {
+    font-size: 13px;
+  }
+  .legal-section h2 {
+    font-size: 15px;
+  }
+  .legal-section p,
+  .legal-section li {
+    font-size: 12px;
+  }
+  .legal-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .legal-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+}

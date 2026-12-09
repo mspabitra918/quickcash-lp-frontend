@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { isValidPhoneNumber, parsePhoneNumber } from "libphonenumber-js";
 import type { z } from "zod";
 import { leadSchema } from "@/lib/validation";
+import { COMPANY } from "@/lib/company";
 import { getTrackingData, trackEvent } from "@/lib/tracking";
 import Link from "next/link";
 
@@ -529,11 +530,11 @@ export default function LandingPage() {
                             </Link>
                             , and authorize the use of my information and
                             contact by email.{" "}
-                            <em>
+                            {/* <em>
                               LEGAL REVIEW REQUIRED: replace this placeholder
                               with the exact approved consent text and ensure
                               links resolve to final policies.
-                            </em>
+                            </em> */}
                           </span>
                         </label>
                         {fieldError("terms_consent") && (
@@ -552,10 +553,10 @@ export default function LandingPage() {
                             autodialed or prerecorded calls and text messages.
                             Consent is not a condition of any purchase. Message
                             and data rates may apply. Reply STOP to opt out.{" "}
-                            <em>
+                            {/* <em>
                               LEGAL REVIEW REQUIRED: approve exact TCPA
                               language, sender identity and terms before launch.
-                            </em>
+                            </em> */}
                           </span>
                         </label>
                       </div>
@@ -687,9 +688,15 @@ export default function LandingPage() {
           </div>
           <div className="footer-contact">
             <strong>Company information</strong>
-            <p>LEGAL COMPANY NAME — REQUIRED</p>
-            <p>PHYSICAL BUSINESS ADDRESS — REQUIRED</p>
-            <p>Support: PHONE NUMBER · EMAIL ADDRESS</p>
+            <p>{COMPANY.legalName}</p>
+            <p>{COMPANY.address}</p>
+            <p>
+              Support: <a href={COMPANY.phoneHref}>{COMPANY.phone}</a> ·{" "}
+              <a href={`mailto:${COMPANY.supportEmail}`}>
+                {COMPANY.supportEmail}
+              </a>
+            </p>
+            <p>Hours: {COMPANY.supportHours}</p>
           </div>
         </div>
         <div className="legal-copy">

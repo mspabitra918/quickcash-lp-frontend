@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { fillCompany } from "@/lib/company";
 
 const updated = "December 8, 2026";
 
@@ -21,7 +22,7 @@ const policies: Record<string, Policy> = {
       {
         title: "1. Who operates this website",
         paragraphs: [
-          'This website is operated by [INSERT FULL LEGAL BUSINESS NAME], doing business as QuickCash ("Company"). Our mailing address is [INSERT BUSINESS ADDRESS]. Privacy questions may be sent to [INSERT PRIVACY EMAIL]. These company details must be completed before publication.',
+          'This website is operated by {{legalName}}, doing business as QuickCash ("Company"). Our mailing address is {{address}}. Privacy questions may be sent to {{privacyEmail}}.',
         ],
       },
       {
@@ -67,7 +68,7 @@ const policies: Record<string, Policy> = {
         title: "7. Your privacy choices and rights",
         paragraphs: [
           "Depending on where you live, you may have rights to request access to, correction of, deletion of, or a copy of certain personal information, and to opt out of certain sales, sharing, targeted advertising, or profiling. You may also have the right to appeal a decision about a privacy request. These rights are subject to identity verification, exceptions, and limitations under applicable law.",
-          "To submit a request, use our Do Not Sell or Share page or contact [INSERT PRIVACY EMAIL]. We will not unlawfully discriminate against you for exercising a privacy right. If an authorized agent submits a request, we may require proof of authorization and verification.",
+          "To submit a request, use our Do Not Sell or Share page or contact {{privacyEmail}}. We will not unlawfully discriminate against you for exercising a privacy right. If an authorized agent submits a request, we may require proof of authorization and verification.",
         ],
       },
       {
@@ -91,7 +92,7 @@ const policies: Record<string, Policy> = {
       {
         title: "11. Contact us",
         paragraphs: [
-          "For privacy questions or requests, contact [INSERT FULL LEGAL BUSINESS NAME], [INSERT BUSINESS ADDRESS], at [INSERT PRIVACY EMAIL] or [INSERT PHONE NUMBER].",
+          "For privacy questions or requests, contact {{legalName}}, {{address}}, at {{privacyEmail}} or {{phone}}.",
         ],
       },
     ],
@@ -105,7 +106,7 @@ const policies: Record<string, Policy> = {
       {
         title: "1. Website operator and service",
         paragraphs: [
-          "QuickCash is operated by [INSERT FULL LEGAL BUSINESS NAME], [INSERT BUSINESS ADDRESS]. QuickCash is a marketing and lead-generation service, not a bank, lender, broker, or creditor unless expressly stated otherwise in a separate written agreement. We do not make credit decisions, extend credit, set loan terms, or guarantee that a lender will make an offer.",
+          "QuickCash is operated by {{legalName}}, {{address}}. QuickCash is a marketing and lead-generation service, not a bank, lender, broker, or creditor unless expressly stated otherwise in a separate written agreement. We do not make credit decisions, extend credit, set loan terms, or guarantee that a lender will make an offer.",
         ],
       },
       {
@@ -168,13 +169,13 @@ const policies: Record<string, Policy> = {
       {
         title: "11. Changes, suspension, and governing law",
         paragraphs: [
-          "We may modify or discontinue website features and may update these Terms by posting a revised version. The updated Terms apply from the stated effective date, subject to applicable law. These Terms are governed by the laws of [INSERT STATE], without regard to conflict-of-law principles, except where consumer-protection law requires otherwise. Any venue or dispute-resolution clause must be separately reviewed and completed by counsel.",
+          "We may modify or discontinue website features and may update these Terms by posting a revised version. The updated Terms apply from the stated effective date, subject to applicable law. These Terms are governed by the laws of {{governingState}}, without regard to conflict-of-law principles, except where consumer-protection law requires otherwise. Any venue or dispute-resolution clause must be separately reviewed and completed by counsel.",
         ],
       },
       {
         title: "12. Contact",
         paragraphs: [
-          "Questions about these Terms may be sent to [INSERT SUPPORT EMAIL] or [INSERT MAILING ADDRESS].",
+          "Questions about these Terms may be sent to {{supportEmail}} or {{address}}.",
         ],
       },
     ],
@@ -194,7 +195,7 @@ const policies: Record<string, Policy> = {
       {
         title: "2. Marketing email choices",
         paragraphs: [
-          "You can opt out of marketing emails by using the unsubscribe link included in the message or by contacting [INSERT SUPPORT EMAIL]. We will process opt-out requests within the period required by applicable law. An opt-out from marketing messages does not necessarily stop non-promotional messages needed to respond to a request, provide a service you asked for, or meet legal obligations.",
+          "You can opt out of marketing emails by using the unsubscribe link included in the message or by contacting {{supportEmail}}. We will process opt-out requests within the period required by applicable law. An opt-out from marketing messages does not necessarily stop non-promotional messages needed to respond to a request, provide a service you asked for, or meet legal obligations.",
         ],
       },
       {
@@ -212,7 +213,7 @@ const policies: Record<string, Policy> = {
       {
         title: "5. Contact",
         paragraphs: [
-          "For email preferences or questions, contact [INSERT SUPPORT EMAIL] or write to [INSERT COMPANY MAILING ADDRESS].",
+          "For email preferences or questions, contact {{supportEmail}} or write to {{address}}.",
         ],
       },
     ],
@@ -244,19 +245,19 @@ const policies: Record<string, Policy> = {
       {
         title: "4. How to stop messages",
         paragraphs: [
-          "For text messages, reply STOP to a message to request that marketing texts to that number stop. You may receive a final confirmation message. For assistance, reply HELP or contact [INSERT SUPPORT PHONE/EMAIL]. Opt-out requests will be handled as required by applicable law. If multiple companies contact you, you may need to opt out separately with each sender unless the applicable consent or law provides otherwise.",
+          "For text messages, reply STOP to a message to request that marketing texts to that number stop. You may receive a final confirmation message. For assistance, reply HELP or contact {{phone}} or {{supportEmail}}. Opt-out requests will be handled as required by applicable law. If multiple companies contact you, you may need to opt out separately with each sender unless the applicable consent or law provides otherwise.",
         ],
       },
       {
         title: "5. Revoking consent and do-not-call requests",
         paragraphs: [
-          "You may revoke consent or request no further marketing calls by using a reasonable method described in the communication or by contacting [INSERT SUPPORT EMAIL/PHONE]. We will honor valid requests within legally required timeframes. You may also use applicable national, state, or company-specific do-not-call mechanisms.",
+          "You may revoke consent or request no further marketing calls by using a reasonable method described in the communication or by contacting {{supportEmail}} or {{phone}}. We will honor valid requests within legally required timeframes. You may also use applicable national, state, or company-specific do-not-call mechanisms.",
         ],
       },
       {
         title: "6. Contact details",
         paragraphs: [
-          "For questions about calls or texts, contact [INSERT FULL LEGAL BUSINESS NAME] at [INSERT PHONE], [INSERT EMAIL], or [INSERT POSTAL ADDRESS].",
+          "For questions about calls or texts, contact {{legalName}} at {{phone}}, {{supportEmail}}, or {{address}}.",
         ],
       },
     ],
@@ -295,7 +296,7 @@ const policies: Record<string, Policy> = {
       {
         title: "5. Contact",
         paragraphs: [
-          "Questions about advertising or partner relationships may be sent to [INSERT COMPLIANCE EMAIL] or [INSERT COMPANY MAILING ADDRESS].",
+          "Questions about advertising or partner relationships may be sent to {{complianceEmail}} or {{address}}.",
         ],
       },
     ],
@@ -309,19 +310,19 @@ const policies: Record<string, Policy> = {
       {
         title: "1. Unsubscribe from marketing email",
         paragraphs: [
-          'Open a marketing email from QuickCash and select its unsubscribe link, then follow the instructions. You may also email [INSERT SUPPORT EMAIL] with the subject "Unsubscribe" and include the email address receiving the messages. Do not include sensitive financial information.',
+          'Open a marketing email from QuickCash and select its unsubscribe link, then follow the instructions. You may also email {{supportEmail}} with the subject "Unsubscribe" and include the email address receiving the messages. Do not include sensitive financial information.',
         ],
       },
       {
         title: "2. Stop text messages",
         paragraphs: [
-          "Reply STOP to the text message to request that messages to that number stop. If you need help, reply HELP or contact [INSERT SUPPORT PHONE/EMAIL]. Message and data rates may apply. If a message was sent by a third-party partner, contact that sender directly as well.",
+          "Reply STOP to the text message to request that messages to that number stop. If you need help, reply HELP or contact {{phone}} or {{supportEmail}}. Message and data rates may apply. If a message was sent by a third-party partner, contact that sender directly as well.",
         ],
       },
       {
         title: "3. Stop marketing calls",
         paragraphs: [
-          "Tell the caller you do not wish to receive further marketing calls, or contact [INSERT SUPPORT PHONE/EMAIL] with the telephone number you want suppressed. You may also use applicable do-not-call registration or complaint channels.",
+          "Tell the caller you do not wish to receive further marketing calls, or contact {{phone}} or {{supportEmail}} with the telephone number you want suppressed. You may also use applicable do-not-call registration or complaint channels.",
         ],
       },
       {
@@ -339,7 +340,7 @@ const policies: Record<string, Policy> = {
       {
         title: "6. Need help?",
         paragraphs: [
-          "Contact [INSERT FULL LEGAL BUSINESS NAME] at [INSERT SUPPORT EMAIL], [INSERT PHONE], or [INSERT MAILING ADDRESS].",
+          "Contact {{legalName}} at {{supportEmail}}, {{phone}}, or {{address}}.",
         ],
       },
     ],
@@ -353,7 +354,7 @@ const policies: Record<string, Policy> = {
       {
         title: "1. Submit an opt-out request",
         paragraphs: [
-          'To request that [INSERT FULL LEGAL BUSINESS NAME] not sell or share your personal information as those terms are defined by applicable law, contact [INSERT PRIVACY EMAIL] with the subject "Do Not Sell or Share My Personal Information". Include enough information for us to locate the relevant record, such as the email address or telephone number you used on the website. Do not send Social Security numbers, bank account details, or other sensitive information.',
+          'To request that {{legalName}} not sell or share your personal information as those terms are defined by applicable law, contact {{privacyEmail}} with the subject "Do Not Sell or Share My Personal Information". Include enough information for us to locate the relevant record, such as the email address or telephone number you used on the website. Do not send Social Security numbers, bank account details, or other sensitive information.',
         ],
       },
       {
@@ -377,13 +378,13 @@ const policies: Record<string, Policy> = {
       {
         title: "5. No discrimination",
         paragraphs: [
-          'We will not unlawfully discriminate against you for exercising a privacy right. If a law provides a right to appeal our decision, you may do so by replying to our response or contacting [INSERT PRIVACY EMAIL] with the subject "Privacy Request Appeal".',
+          'We will not unlawfully discriminate against you for exercising a privacy right. If a law provides a right to appeal our decision, you may do so by replying to our response or contacting {{privacyEmail}} with the subject "Privacy Request Appeal".',
         ],
       },
       {
         title: "6. Contact",
         paragraphs: [
-          "Privacy requests may be sent to [INSERT PRIVACY EMAIL] or [INSERT COMPANY MAILING ADDRESS].",
+          "Privacy requests may be sent to {{privacyEmail}} or {{address}}.",
         ],
       },
     ],
@@ -392,22 +393,22 @@ const policies: Record<string, Policy> = {
   "contact-complaints": {
     title: "Contact & Complaints",
     intro:
-      "We welcome questions about the QuickCash website, privacy practices, advertising disclosures, and communications. Use the contact details below once the Company information has been completed.",
+      "We welcome questions about the QuickCash website, privacy practices, advertising disclosures, and communications. Use the contact details below.",
     sections: [
       {
         title: "1. General support",
         paragraphs: [
-          "Company: [INSERT FULL LEGAL BUSINESS NAME] (doing business as QuickCash)",
-          "Mailing address: [INSERT COMPLETE BUSINESS MAILING ADDRESS]",
-          "Phone: [INSERT SUPPORT PHONE NUMBER]",
-          "Email: [INSERT SUPPORT EMAIL]",
-          "Support hours: [INSERT DAYS AND HOURS, INCLUDING TIME ZONE]",
+          "Company: {{legalName}} (doing business as QuickCash)",
+          "Mailing address: {{address}}",
+          "Phone: {{phone}}",
+          "Email: {{supportEmail}}",
+          "Support hours: {{supportHours}}",
         ],
       },
       {
         title: "2. Privacy requests",
         paragraphs: [
-          "For requests to access, correct, delete, or obtain a copy of personal information, or to opt out of certain sale or sharing, contact [INSERT PRIVACY EMAIL]. See our Privacy Policy and Do Not Sell or Share page for more information. We may need to verify your identity before responding.",
+          "For requests to access, correct, delete, or obtain a copy of personal information, or to opt out of certain sale or sharing, contact {{privacyEmail}}. See our Privacy Policy and Do Not Sell or Share page for more information. We may need to verify your identity before responding.",
         ],
       },
       {
@@ -425,7 +426,7 @@ const policies: Record<string, Policy> = {
       {
         title: "5. Response times",
         paragraphs: [
-          "We aim to acknowledge general inquiries within [INSERT TARGET RESPONSE TIME]. Statutory privacy requests and communication opt-outs will be handled within the timeframes required by applicable law. Response times may vary when identity verification or additional information is needed.",
+          "We aim to acknowledge general inquiries within {{responseTime}}. Statutory privacy requests and communication opt-outs will be handled within the timeframes required by applicable law. Response times may vary when identity verification or additional information is needed.",
         ],
       },
     ],
@@ -447,7 +448,7 @@ export async function generateMetadata({
   return policy
     ? {
         title: `${policy.title} | QuickCash`,
-        description: policy.intro.slice(0, 155),
+        description: fillCompany(policy.intro).slice(0, 155),
         robots: { index: false, follow: false },
       }
     : {};
@@ -486,17 +487,17 @@ export default async function LegalPage({
           <p className="legal-updated">Last updated: {updated}</p>
         </div>
         <article className="legal-document">
-          <p className="legal-intro">{policy.intro}</p>
+          <p className="legal-intro">{fillCompany(policy.intro)}</p>
           {policy.sections.map((section) => (
             <section className="legal-section" key={section.title}>
               <h2>{section.title}</h2>
               {section.paragraphs?.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
+                <p key={paragraph}>{fillCompany(paragraph)}</p>
               ))}
               {section.bullets && (
                 <ul>
                   {section.bullets.map((bullet) => (
-                    <li key={bullet}>{bullet}</li>
+                    <li key={bullet}>{fillCompany(bullet)}</li>
                   ))}
                 </ul>
               )}
@@ -505,7 +506,7 @@ export default async function LegalPage({
           {policy.note && (
             <aside className="legal-review-note">
               <strong>Publication note</strong>
-              <p>{policy.note}</p>
+              <p>{fillCompany(policy.note)}</p>
             </aside>
           )}
         </article>
